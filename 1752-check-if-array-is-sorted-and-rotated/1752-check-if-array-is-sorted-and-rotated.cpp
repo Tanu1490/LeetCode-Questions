@@ -1,18 +1,23 @@
 class Solution {
 public:
     bool check(vector<int>& nums) {
-        int n = nums.size();
-        int lastIndex = n - 1;
-        int inversionCount  = 0;
-        if(nums[lastIndex] > nums[0] ) inversionCount++;
+      int n = nums.size();
+      if(n <= 1) return true;
+      return checkArray(nums , n , 0 , 0 );
+    }
 
-        for(int i = 0 ; i < n-1 ; i++){
-            if(nums[i] > nums[i+1]) inversionCount++;
+ private:
+    bool checkArray(vector<int>& nums ,int n, int index , int inversionCount ){
+        if(nums[index] > nums[index + 1]){
+            inversionCount++;
+            if(inversionCount > 1) return false;
         }
 
-        if(inversionCount > 1) return false;
-        
-        return true;
+        if(index == n - 2 ){
+            if(nums[n - 1 ] > nums[0]) inversionCount++;
+             return inversionCount <= 1;
+        }
 
+        return checkArray(nums , n , index + 1 , inversionCount );
     }
 };
