@@ -3,14 +3,14 @@ public:
     bool check(vector<int>& nums) {
         int n = nums.size();
         int lastIndex = n - 1;
-        int decreaseCount = 0;
-        if(nums[lastIndex] > nums[0] ) decreaseCount++;
+        int inversionCount  = 0;
+        if(nums[lastIndex] > nums[0] ) inversionCount++;
 
         for(int i = 0 ; i < n-1 ; i++){
-            if(nums[i] > nums[i+1]) decreaseCount++;
+            if(nums[i] > nums[i+1]) inversionCount++;
         }
 
-        if(decreaseCount > 1) return false;
+        if(inversionCount > 1) return false;
         
         return true;
 
